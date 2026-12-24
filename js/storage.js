@@ -195,3 +195,11 @@ mesLimiteSeisAtras = (base = new Date()) => {
     const mes = String(data.getMonth() + 1).padStart(2, '0');
     return `${ano}-${mes}`;
 }
+
+resetarDados = () => {
+    if(!confirm("Deseja limpar todos os dados atuais?")) return;
+
+    localStorage.removeItem('dados');
+    localStorage.removeItem('outrasPublicacoes');
+    renderizacaoCompleta();
+}
