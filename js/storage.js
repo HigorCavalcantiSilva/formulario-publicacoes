@@ -86,7 +86,7 @@ function lerArquivoJsonComoTexto(arquivo) {
 }
 
 async function processarJsonImportado(arquivo) {
-    const json = JSON.parse(await lerArquivoJsonComoTexto(arquivo));
+    let json = JSON.parse(await lerArquivoJsonComoTexto(arquivo));
 
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(json.mes)) {
         alert('Formato de mês inválido no JSON. Esperado YYYY-MM.');
@@ -97,15 +97,21 @@ async function processarJsonImportado(arquivo) {
         return;
     }
 
-    alert('Dados importados com sucesso!');
-
     $('#select-mes').val(json.mes);
     atualizaMesImprimir();
 
+
+    if (confirm("Deseja preencher a coluna 'Estoque Anterior' com os dados da coluna 'Estoque' da importação? (Apenas reaproveitamento de estoque)")) {
+        json = preencherApenasEstoqueAnterior(json);
+    }
+
+    limparStorage();
     localStorage.setItem('dados', JSON.stringify(json.dados));
     localStorage.setItem('outrasPublicacoes', JSON.stringify(json.outrasPublicacoes));
     renderizacaoCompleta();
     carregarDados();
+
+    alert('Dados importados com sucesso!');
 }
 
 importarDados = async () => {
@@ -198,7 +204,29 @@ mesLimiteSeisAtras = (base = new Date()) => {
 resetarDados = () => {
     if(!confirm("Deseja limpar todos os dados atuais?")) return;
 
+    limparStorage();
+    renderizacaoCompleta();
+}
+
+limparStorage = () => {
     localStorage.removeItem('dados');
     localStorage.removeItem('outrasPublicacoes');
-    renderizacaoCompleta();
+}
+
+preencherApenasEstoqueAnterior = (json) => {
+    let idsProcessados = [];
+
+    Object.keys(json.dados).forEach(chave => {
+        let id = chave.split('-')[0];
+        if (idsProcessados.indexOf(id) > -1)
+            return;
+
+        json.dados[`${id}-estq-ant`] = json.dados[`${id}-estq`];
+        json.dados[`${id}-estq`] = '';
+        json.dados[`${id}-rec`] = '';
+
+        idsProcessados.push(id);
+    });
+
+    return json;
 }
