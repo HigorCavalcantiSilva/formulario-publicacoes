@@ -175,7 +175,6 @@ exportarDados = async () => {
             return;
         } catch (erro) {
             if (erro?.name === 'AbortError') return;
-            // Se o browser bloquear o share de arquivo, cai no download abaixo
         }
     }
 
