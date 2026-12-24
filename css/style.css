@@ -1,0 +1,32 @@
+input[type=number] {
+    width: 60px !important;
+    text-align: center;
+}
+
+/* Chrome, Safari, Edge e Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.nav-link.active {
+  color: red !important;
+}
+
+.nav-link {
+  color: black !important;
+}
+
+.navbar .nav-item {
+    flex: 0 0 auto;
+}
+
+.navbar .nav-link {
+    white-space: nowrap;
+}
